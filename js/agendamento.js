@@ -1,16 +1,31 @@
 // ===== SISTEMA DE AGENDAMENTO COM LOCALSTORAGE =====
 
 // ===== CONTROLE DE POPUPS =====
+let ultimoFoco = null;
+
+function abrirPopup(popupId) {
+    const popup = document.getElementById(popupId);
+    if (!popup) return;
+
+    ultimoFoco = document.activeElement;
+    popup.classList.add('show');
+    document.body.classList.add('popup-aberto');
+
+    requestAnimationFrame(() => {
+        popup.querySelector('.close-popup')?.focus();
+    });
+}
+
 function abrirPopupBarbeiro() {
-    document.getElementById('popupBarbeiro').classList.add('show');
+    abrirPopup('popupBarbeiro');
 }
 
 function abrirPopupServico() {
-    document.getElementById('popupServico').classList.add('show');
+    abrirPopup('popupServico');
 }
 
 function abrirPopupData() {
-    document.getElementById('popupData').classList.add('show');
+    abrirPopup('popupData');
     renderizarCalendario();
 }
 
@@ -28,23 +43,35 @@ function abrirPopupHorario() {
         return;
     }
     
-    document.getElementById('popupHorario').classList.add('show');
+    abrirPopup('popupHorario');
     carregarHorariosDisponiveis(data, profissional);
 }
 
 function fecharPopup(popupId) {
-    document.getElementById(popupId).classList.remove('show');
+    const popup = document.getElementById(popupId);
+    if (!popup) return;
+
+    popup.classList.remove('show');
+    if (!document.querySelector('.popup-overlay.show')) {
+        document.body.classList.remove('popup-aberto');
+    }
+    ultimoFoco?.focus();
 }
 
 // ===== SELEÇÃO DE BARBEIRO =====
 function selecionarBarbeiro(nome, cardElement) {
+    const profissionalAnterior = document.getElementById('profissional-hidden').value;
+
     // Remove seleção anterior
     document.querySelectorAll('.barbeiro-card').forEach(card => {
         card.classList.remove('selected');
+        card.setAttribute('aria-pressed', 'false');
     });
     
     // Marca como selecionado
-    (cardElement || window.event?.currentTarget)?.classList.add('selected');
+    const cardSelecionado = cardElement || window.event?.currentTarget;
+    cardSelecionado?.classList.add('selected');
+    cardSelecionado?.setAttribute('aria-pressed', 'true');
     
     // Atualiza input hidden
     document.getElementById('profissional-hidden').value = nome;
@@ -52,11 +79,15 @@ function selecionarBarbeiro(nome, cardElement) {
     // Atualiza texto do campo
     document.getElementById('barbeiroSelecionado').textContent = nome;
     document.getElementById('btnBarbeiro').classList.add('preenchido');
+
+    if (profissionalAnterior && profissionalAnterior !== nome) {
+        limparHorarioSelecionado();
+    }
     
     // Fecha o popup após delay
     setTimeout(() => {
         fecharPopup('popupBarbeiro');
-    }, 500);
+    }, 260);
     
     // Se data já está selecionada, recarregar horários
     const data = document.getElementById('data-hidden').value;
@@ -70,10 +101,13 @@ function selecionarServico(nome, preco, itemElement) {
     // Remove seleção anterior
     document.querySelectorAll('.servico-item').forEach(item => {
         item.classList.remove('selected');
+        item.setAttribute('aria-pressed', 'false');
     });
     
     // Marca como selecionado
-    (itemElement || window.event?.currentTarget)?.classList.add('selected');
+    const itemSelecionado = itemElement || window.event?.currentTarget;
+    itemSelecionado?.classList.add('selected');
+    itemSelecionado?.setAttribute('aria-pressed', 'true');
     
     // Atualiza inputs hidden
     document.getElementById('servico-hidden').value = nome;
@@ -86,7 +120,14 @@ function selecionarServico(nome, preco, itemElement) {
     // Fecha o popup após delay
     setTimeout(() => {
         fecharPopup('popupServico');
-    }, 500);
+    }, 260);
+}
+
+function limparHorarioSelecionado() {
+    document.getElementById('horario-hidden').value = '';
+    document.getElementById('horarioSelecionado').textContent = 'Escolha o horário';
+    document.getElementById('btnHorario').classList.remove('preenchido');
+    document.querySelectorAll('.horario-item').forEach(item => item.classList.remove('selected'));
 }
 
 // ===== CALENDÁRIO =====
@@ -145,6 +186,7 @@ function renderizarCalendario() {
 
 function selecionarData(ano, mes, dia) {
     const data = new Date(ano, mes, dia);
+    const dataAnterior = document.getElementById('data-hidden').value;
     dataSelecionadaObj = data;
 
     // Formatar para exibição
@@ -157,6 +199,10 @@ function selecionarData(ano, mes, dia) {
     document.getElementById('dataSelecionada').textContent = dataFormatada;
     document.getElementById('btnData').classList.add('preenchido');
 
+    if (dataAnterior && dataAnterior !== dataInput) {
+        limparHorarioSelecionado();
+    }
+
     // Carregar horários disponíveis se profissional já foi selecionado
     const profissional = document.getElementById('profissional-hidden').value;
     if (profissional) {
@@ -165,7 +211,7 @@ function selecionarData(ano, mes, dia) {
 
     setTimeout(() => {
         fecharPopup('popupData');
-    }, 500);
+    }, 260);
 }
 
 function mesAnterior() {
@@ -227,64 +273,7 @@ function selecionarHorario(hora, element) {
     // Fecha o popup após delay
     setTimeout(() => {
         fecharPopup('popupHorario');
-    }, 500);
-}
-
-// ===== CARREGAR HORÁRIOS DISPONÍVEIS (LOCALSTORAGE) =====
-function carregarHorariosDisponiveis(data, profissional) {
-    // Mostrar loading
-    const loadingElement = document.getElementById('loadingHorarios');
-    const horariosGrid = document.getElementById('horariosGrid');
-    if (loadingElement && horariosGrid) {
-        loadingElement.style.display = 'flex';
-        horariosGrid.style.opacity = '0.3';
-        horariosGrid.style.pointerEvents = 'none';
-    }
-    
-    // Simular delay de carregamento
-    setTimeout(() => {
-        // Buscar agendamentos do LocalStorage
-        const agendamentos = JSON.parse(localStorage.getItem('agendamentos') || '[]');
-        
-        // Filtrar horários ocupados para essa data e profissional
-        const horariosOcupados = agendamentos
-            .filter(ag => ag.data === data && ag.profissional === profissional)
-            .map(ag => ag.horario);
-        
-        // Aplicar na interface
-        aplicarHorariosOcupados(horariosOcupados);
-        
-        // Esconder loading
-        if (loadingElement && horariosGrid) {
-            loadingElement.style.display = 'none';
-            horariosGrid.style.opacity = '1';
-            horariosGrid.style.pointerEvents = 'auto';
-        }
-    }, 500);
-}
-
-function aplicarHorariosOcupados(horariosOcupados) {
-    const todosHorarios = document.querySelectorAll('.horario-item');
-    
-    todosHorarios.forEach(item => {
-        const horario = item.textContent.trim();
-        
-        // Remove classes anteriores
-        item.classList.remove('ocupado', 'selected');
-        item.style.pointerEvents = 'auto';
-        
-        // Verifica se está ocupado
-        const estaOcupado = horariosOcupados.includes(horario);
-        
-        if (estaOcupado) {
-            item.classList.add('ocupado');
-            item.style.pointerEvents = 'none';
-            item.style.cursor = 'not-allowed';
-        } else {
-            item.style.cursor = 'pointer';
-            item.setAttribute('onclick', `selecionarHorario('${horario}', this)`);
-        }
-    });
+    }, 260);
 }
 
 // ===== FUNÇÕES AUXILIARES =====
@@ -430,6 +419,13 @@ function fecharModal() {
     document.querySelectorAll('.campo-btn').forEach(btn => {
         btn.classList.remove('preenchido');
     });
+
+    document.querySelectorAll('.barbeiro-card, .servico-item').forEach(item => {
+        item.classList.remove('selected');
+        item.setAttribute('aria-pressed', 'false');
+    });
+
+    document.querySelectorAll('.horario-item').forEach(item => item.classList.remove('selected'));
     
     dataSelecionadaObj = null;
 }
@@ -505,3 +501,20 @@ function aplicarHorariosOcupados(horariosOcupados, horariosBloqueados = []) {
         item.setAttribute('onclick', "selecionarHorario('" + horario + "', this)");
     });
 }
+
+document.querySelectorAll('.popup-overlay').forEach(popup => {
+    popup.addEventListener('click', event => {
+        if (event.target === popup) {
+            fecharPopup(popup.id);
+        }
+    });
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+
+    const popupAberto = document.querySelector('.popup-overlay.show');
+    if (popupAberto) {
+        fecharPopup(popupAberto.id);
+    }
+});

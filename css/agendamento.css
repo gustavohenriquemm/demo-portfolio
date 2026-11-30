@@ -839,3 +839,157 @@ body {
     color: #ffffff;
     background: rgba(255, 255, 255, 0.1);
 }
+
+/* Interações e identidade sem emojis */
+body.popup-aberto {
+    overflow: hidden;
+}
+
+.campo-icone {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    color: #4fc3ed;
+    background: rgba(20, 99, 139, 0.18);
+    border: 1px solid rgba(79, 195, 237, 0.28);
+    border-radius: 12px;
+}
+
+.campo-icone svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.status-symbol {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: .82rem;
+    font-weight: 800;
+}
+
+.barbeiro-card,
+.servico-item {
+    width: 100%;
+    font: inherit;
+    color: inherit;
+}
+
+.barbeiro-card.selected,
+.servico-item.selected {
+    position: relative;
+    animation: selected-pulse .32s ease;
+}
+
+.barbeiro-card.selected::after,
+.servico-item.selected::after {
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4fc3ed;
+    box-shadow: 0 0 0 5px rgba(79, 195, 237, .15), 0 0 18px rgba(79, 195, 237, .7);
+}
+
+.servico-icone {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    display: grid;
+    place-items: center;
+    color: #4fc3ed;
+    background: rgba(20, 99, 139, .2);
+    border: 1px solid rgba(79, 195, 237, .26);
+    border-radius: 10px;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+}
+
+.modal-icon-success {
+    position: relative;
+}
+
+.modal-icon-success::before {
+    content: "";
+    width: 22px;
+    height: 38px;
+    display: block;
+    margin: 0 auto;
+    border-right: 6px solid currentColor;
+    border-bottom: 6px solid currentColor;
+    transform: translateY(-5px) rotate(45deg);
+}
+
+.card-wrapper {
+    animation: booking-card-in .7s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.campo-selecao {
+    opacity: 0;
+    animation: booking-field-in .55s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.campo-selecao:nth-child(2) { animation-delay: .08s; }
+.campo-selecao:nth-child(3) { animation-delay: .14s; }
+.campo-selecao:nth-child(4) { animation-delay: .2s; }
+.campo-selecao:nth-child(5) { animation-delay: .26s; }
+.submit-btn { animation: booking-field-in .55s .32s cubic-bezier(.2, .75, .25, 1) both; }
+
+.popup-overlay.show .barbeiro-card,
+.popup-overlay.show .servico-item,
+.popup-overlay.show .dia,
+.popup-overlay.show .horario-item {
+    animation: option-in .35s ease both;
+}
+
+.popup-overlay.show .barbeiro-card:nth-child(2),
+.popup-overlay.show .servico-item:nth-child(2),
+.popup-overlay.show .dia:nth-child(2),
+.popup-overlay.show .horario-item:nth-child(2) { animation-delay: .035s; }
+
+.popup-overlay.show .servico-item:nth-child(3),
+.popup-overlay.show .dia:nth-child(3),
+.popup-overlay.show .horario-item:nth-child(3) { animation-delay: .07s; }
+
+@keyframes booking-card-in {
+    from { opacity: 0; transform: translateY(24px) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes booking-field-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes option-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes selected-pulse {
+    50% { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

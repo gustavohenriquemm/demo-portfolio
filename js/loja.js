@@ -46,7 +46,7 @@ function abrirCarrinho() {
                     <strong>${item.produto}</strong>
                     <p>R$ ${item.preco.toFixed(2)}</p>
                 </div>
-                <button onclick="removerDoCarrinho(${index})" class="btn-remover">✕</button>
+                <button onclick="removerDoCarrinho(${index})" class="btn-remover" aria-label="Remover item">&times;</button>
             </div>
         `;
     }).join('');
@@ -57,7 +57,7 @@ function abrirCarrinho() {
         <div class="modal-carrinho-content">
             <div class="modal-carrinho-header">
                 <h2>Meu Carrinho</h2>
-                <button onclick="fecharCarrinho()" class="btn-fechar">✕</button>
+                <button onclick="fecharCarrinho()" class="btn-fechar" aria-label="Fechar carrinho">&times;</button>
             </div>
             <div class="modal-carrinho-body">
                 ${itensHTML}

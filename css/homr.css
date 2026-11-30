@@ -14,7 +14,7 @@ body {
     min-height: 100vh;
     font-family: 'Poppins', Arial, sans-serif;
     color: var(--ink);
-    background: linear-gradient(90deg, rgba(2, 7, 10, 0.88), rgba(5, 17, 24, 0.54)), url('../img/Fundopc.png') center / cover fixed no-repeat;
+    background: linear-gradient(90deg, rgba(2, 7, 10, 0.68), rgba(5, 17, 24, 0.28)), url('../img/Fundopc.png') center / cover fixed no-repeat;
     overflow-x: hidden;
     padding-bottom: 88px;
 }
@@ -22,23 +22,24 @@ body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at 72% 18%, rgba(200, 161, 91, 0.2), transparent 32%), linear-gradient(180deg, transparent 0%, rgba(0,0,0,.55) 100%);
+    background: radial-gradient(circle at 72% 18%, rgba(200, 161, 91, 0.26), transparent 34%), linear-gradient(180deg, rgba(4, 16, 22, 0.03) 0%, rgba(0,0,0,.34) 100%);
     pointer-events: none;
 }
 .home-shell { position: relative; z-index: 1; min-height: calc(100vh - 88px); display: grid; place-items: center; padding: 36px 20px; }
 .hero-home { width: min(1120px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: end; }
-.hero-content { max-width: 720px; }
+.hero-content { max-width: 720px; animation: hero-content-in .75s cubic-bezier(.2,.75,.25,1) both; }
 .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; font-weight: 800; margin-bottom: 18px; }
-.brand-logo { width: clamp(112px, 17vw, 190px); height: auto; filter: drop-shadow(0 18px 34px rgba(0,0,0,.55)); margin-bottom: 18px; }
+.brand-logo { width: clamp(112px, 17vw, 190px); height: auto; filter: drop-shadow(0 18px 34px rgba(0,0,0,.4)); margin-bottom: 18px; animation: logo-float 5s ease-in-out 1s infinite; }
 h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0; max-width: 680px; text-shadow: 0 18px 44px rgba(0,0,0,.55); }
 .hero-copy { color: var(--muted); max-width: 620px; font-size: clamp(1rem, 2.2vw, 1.22rem); line-height: 1.65; margin: 24px 0 30px; }
-.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: hero-content-in .7s .24s cubic-bezier(.2,.75,.25,1) both; }
 .action-card { min-height: 74px; min-width: 214px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 800; background: rgba(255,255,255,.1); backdrop-filter: blur(14px); box-shadow: 0 18px 44px rgba(0,0,0,.26); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
 .action-card.primary { background: linear-gradient(135deg, var(--brand), var(--brand-strong)); border-color: rgba(255,255,255,.24); }
 .action-card:hover { transform: translateY(-3px); border-color: rgba(200,161,91,.8); background: rgba(255,255,255,.16); }
 .action-card.primary:hover { background: linear-gradient(135deg, #1594c4, #0b5f82); }
-.hero-panel { align-self: stretch; display: grid; align-content: end; gap: 14px; }
-.metric { border: 1px solid var(--line); border-radius: 8px; padding: 18px; background: var(--panel); backdrop-filter: blur(12px); box-shadow: 0 18px 44px rgba(0,0,0,.24); }
+.hero-panel { align-self: stretch; display: grid; align-content: end; gap: 14px; animation: hero-panel-in .8s .18s cubic-bezier(.2,.75,.25,1) both; }
+.metric { border: 1px solid var(--line); border-radius: 8px; padding: 18px; background: rgba(7, 15, 22, 0.55); backdrop-filter: blur(12px); box-shadow: 0 18px 44px rgba(0,0,0,.2); transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+.metric:hover { transform: translateY(-4px); border-color: rgba(200,161,91,.58); background: rgba(7, 24, 33, .68); }
 .metric strong, .metric span { display: block; }
 .metric strong { font-size: 1.16rem; margin-bottom: 6px; }
 .metric span { color: var(--muted); line-height: 1.45; }
@@ -46,7 +47,8 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0;
 .nav-item { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 7px 4px; border-radius: 7px; color: rgba(255,255,255,.66); text-decoration: none; font-size: .72rem; font-weight: 700; transition: background .2s ease, color .2s ease; }
 .nav-item svg { width: 22px; height: 22px; flex: 0 0 auto; }
 .nav-item.active, .nav-item:hover { color: #fff; background: rgba(255,255,255,.12); }
-@media (max-width: 820px) { body { background-image: linear-gradient(180deg, rgba(2,7,10,.68), rgba(2,7,10,.92)), url('../img/Fundomobile.png'); background-attachment: scroll; } .home-shell { place-items: start center; padding-top: 28px; } .hero-home { grid-template-columns: 1fr; } .hero-panel { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1050px) { .home-shell { place-items: start center; padding-top: 28px; } .hero-home { grid-template-columns: 1fr; } .hero-panel { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 820px) { body { background-image: linear-gradient(180deg, rgba(2,7,10,.48), rgba(2,7,10,.78)), url('../img/Fundomobile.png'); background-attachment: scroll; } }
 @media (max-width: 560px) { .home-shell { padding: 24px 16px 18px; } .hero-actions { display: grid; grid-template-columns: 1fr; } .action-card { width: 100%; min-width: 0; } .hero-panel { grid-template-columns: 1fr; } .bottom-nav { left: 8px; right: 8px; bottom: 8px; } .nav-item { font-size: .64rem; } }
 
 @media (max-height: 760px) and (min-width: 821px) {
@@ -58,4 +60,28 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0;
     .hero-copy { margin: 16px 0 22px; line-height: 1.5; }
     .action-card { min-height: 64px; padding: 14px 20px; }
     .metric { padding: 15px; }
+}
+
+@keyframes hero-content-in {
+    from { opacity: 0; transform: translate3d(-24px, 18px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-panel-in {
+    from { opacity: 0; transform: translate3d(28px, 18px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes logo-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
 }
