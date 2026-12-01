@@ -2,6 +2,13 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Acabamento da seção de serviços
+
+- **Antes:** os serviços apareciam como textos simples com números, sem representação dos instrumentos da barbearia.
+- **Alterado:** os seis cartões receberam ilustrações vetoriais próprias, molduras, destaque para o combo, preços mais claros e animação de interação. Os links continuam levando ao agendamento. Arquivos: `index.html` e `css/homr.css`.
+- **Verificação:** seção inspecionada no navegador em desktop e viewport móvel; links conferidos no HTML.
+- **Pendente:** confirmar preços e descrições com a barbearia.
+
 ## 01/12/2026 — Home inspirada na referência
 
 - **Antes:** a página tinha hero lateral e cartões genéricos, distante da referência fornecida pelo usuário.
