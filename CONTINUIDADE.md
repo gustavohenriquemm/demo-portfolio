@@ -2,6 +2,13 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Identidade de barbearia nas telas
+
+- **Antes:** as telas internas usavam fundos e painéis diferentes; não havia textura de tijolos e instrumentos consistentes.
+- **Alterado:** criado tema compartilhado com textura vetorial de tijolos, tesoura e pincel decorativos, aplicado à home, agendamento, atendimentos, perfil, login, loja e painel administrativo. Campos e painéis receberam bordas e contraste coerentes; o menu inferior é ocultado durante a seleção no agendamento para não cobrir o popup.
+- **Verificação:** home, atendimentos e formulário de agendamento conferidos na prévia; popup de seleção aberto. Arquivos: `css/barbearia-theme.css`, SVGs em `img/` e links nas páginas.
+- **Pendente:** revisar as demais telas e a versão móvel com dados reais, sem alterar agendamentos.
+
 ## 01/12/2026 — Remoção do retrato no hero
 
 - **Antes:** o retrato de Sandro aparecia sobreposto ao título na abertura.

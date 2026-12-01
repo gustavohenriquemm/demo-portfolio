@@ -1,0 +1,66 @@
+/* Identidade compartilhada: parede de tijolos e instrumentos de barbearia. */
+:root { --brick-blue: #59c6eb; --brick-line: rgba(102,190,220,.25); }
+body:not(.home-page) {
+    background: linear-gradient(rgba(3,10,14,.78),rgba(3,10,14,.9)),url('../img/tijolos.svg') center top / 240px 96px repeat !important;
+    background-attachment: fixed !important;
+}
+body:not(.home-page)::before {
+    background: radial-gradient(ellipse at 50% 0,rgba(24,125,160,.2),transparent 50%),linear-gradient(180deg,transparent,rgba(2,8,11,.45)) !important;
+}
+body:not(.home-page)::after {
+    content: '';
+    position: fixed;
+    z-index: 0;
+    inset: 100px 0 70px;
+    pointer-events: none;
+    background: url('../img/tesoura-decor.svg') no-repeat left -40px center / 150px auto,
+                url('../img/pincel-decor.svg') no-repeat right -42px top 30% / 140px auto;
+    opacity: .22;
+}
+body:not(.home-page) > .container { position: relative; z-index: 1; }
+.home-page .showcase-section,
+.home-page .shop-feature,
+.home-page .cuts-section,
+.home-page .team-section {
+    background: linear-gradient(rgba(3,10,14,.76),rgba(3,10,14,.89)),url('../img/tijolos.svg') center / 240px 96px repeat !important;
+}
+.home-page .showcase-section::before,
+.home-page .showcase-section::after {
+    width: 145px; height: 200px; border: 0; border-radius: 0; box-shadow: none; opacity: .32;
+    background-repeat: no-repeat; background-position: center; background-size: contain;
+}
+.home-page .showcase-section::before { top: 28%; left: max(5px,calc((100vw - 1250px)/2)); background-image: url('../img/tesoura-decor.svg'); transform: rotate(-20deg); }
+.home-page .showcase-section::after { bottom: 14%; right: max(5px,calc((100vw - 1250px)/2)); background-image: url('../img/pincel-decor.svg'); transform: rotate(16deg); }
+body:not(.home-page) .header-nav { border-bottom: 1px solid var(--brick-line) !important; }
+body:not(.home-page) .card-wrapper,
+body:not(.home-page) .perfil-card,
+body:not(.home-page) .estatisticas,
+body:not(.home-page) .acoes-rapidas,
+body:not(.home-page) .produto-card,
+body:not(.home-page) .atendimento-card,
+body:not(.home-page) .login-card,
+body:not(.home-page) .sem-atendimentos,
+body:not(.home-page) .modal-content,
+body:not(.home-page) .popup-content {
+    border: 1px solid var(--brick-line) !important;
+    background: linear-gradient(145deg,rgba(16,40,51,.96),rgba(5,17,23,.97)) !important;
+    box-shadow: 0 18px 42px rgba(0,0,0,.4) !important;
+}
+body:not(.home-page) .campo-btn,
+body:not(.home-page) .form-group input,
+body:not(.home-page) .servico-item,
+body:not(.home-page) .barbeiro-card {
+    border-color: rgba(90,176,207,.32) !important;
+    background-color: rgba(4,18,25,.78) !important;
+}
+body:not(.home-page) .campo-btn:hover,
+body:not(.home-page) .servico-item:hover,
+body:not(.home-page) .barbeiro-card:hover,
+body:not(.home-page) .form-group input:focus { border-color: var(--brick-blue) !important; }
+body:not(.home-page) :focus-visible { outline: 2px solid #80d9f5; outline-offset: 3px; }
+body.popup-aberto .bottom-nav { visibility: hidden; }
+@media(max-width: 700px) {
+ body:not(.home-page) { background-attachment: scroll !important; }
+ body:not(.home-page)::after { background-size: 95px auto,90px auto; opacity: .13; }
+ .home-page .showcase-section::before,.home-page .showcase-section::after { width: 75px; height: 110px; opacity: .17; }
+}
