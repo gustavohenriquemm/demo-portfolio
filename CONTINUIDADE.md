@@ -2,6 +2,13 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Fotos dos barbeiros e galeria
+
+- **Antes:** a equipe usava imagens antigas e não havia galeria de cortes na página inicial.
+- **Alterado:** fotos fornecidas pelo usuário foram adicionadas aos cartões de Sandro e Tito e à seleção de barbeiro. Criada uma galeria com recortes das imagens fornecidas; os cortes não foram atribuídos individualmente. Arquivos: `index.html`, `agendamento.html`, `css/homr.css` e novas imagens em `img/`.
+- **Verificação:** retratos, galeria e links inspecionados na prévia local.
+- **Pendente:** caso disponíveis, substituir os recortes de capturas por fotos originais individuais para melhor qualidade.
+
 ## 01/12/2026 — Acabamento da seção de serviços
 
 - **Antes:** os serviços apareciam como textos simples com números, sem representação dos instrumentos da barbearia.

@@ -292,3 +292,23 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0;
  .home-page .service-badge { top: 10px; right: 10px; font-size: .52rem; }
 }
 @media(prefers-reduced-motion:reduce) { .home-page .service-tile,.home-page .tile-icon { transition: none; } }
+
+/* Retratos reais e galeria de cortes */
+.home-page .team-card img { object-fit: cover; object-position: center 27%; }
+.home-page .team-card-sandrao img { object-position: 54% 24%; }
+.home-page .team-card-tito img { object-position: 50% 25%; }
+.home-page .team-card::after { background: linear-gradient(transparent 42%,rgba(2,9,13,.94)); }
+.cuts-section { position: relative; z-index: 1; padding: 95px max(24px,calc((100vw - 1050px)/2)); text-align: center; background: linear-gradient(rgba(3,11,15,.9),rgba(3,11,15,.96)),url('../img/Fundopc.png') center / cover fixed; }
+.cuts-gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 15px; }
+.cut-photo { min-height: 285px; border: 2px solid rgba(75,191,229,.65); border-radius: 7px; box-shadow: 0 16px 35px #0008; background-repeat: no-repeat; transition: transform .3s ease,border-color .3s ease; }
+.cut-photo:hover { transform: translateY(-6px); border-color: #9be5ff; }
+.cut-one,.cut-two,.cut-three { background-image: url('../img/cortes-galeria.png'); background-size: 505% 195%; }
+.cut-one { background-position: 2.7% 0%; }
+.cut-two { background-position: 50% 0%; }
+.cut-three { background-position: 74.5% 0%; }
+.cut-four { background-image: url('../img/cortes-tito.png'); background-size: 500% auto; background-position: 75% top; }
+.cuts-cta { display: inline-block; margin-top: 38px; padding: 15px 25px; color: white; background: linear-gradient(135deg,#168bb7,#07516f); border: 1px solid #66caeb; border-radius: 4px; font-weight: 700; text-decoration: none; transition: transform .2s ease,box-shadow .2s ease; }
+.cuts-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 25px #0008; }
+@media(max-width:820px) { .cuts-section { padding: 75px 20px; background-attachment: scroll; } .cuts-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) { .cuts-gallery { gap: 10px; } .cut-photo { min-height: 215px; } .home-page .team-card { height: 420px; } }
+@media(prefers-reduced-motion:reduce) { .cut-photo,.cuts-cta { transition: none; } }
