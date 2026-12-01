@@ -8,17 +8,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/homr.css?v=4">
+    <link rel="stylesheet" href="css/homr.css?v=5">
     <link rel="stylesheet" href="css/modern.css">
     <link rel="icon" type="image/png" href="img/Logo (2).png">
 </head>
 <body class="home-page">
     <header class="home-header">
         <a class="home-brand" href="index.html"><img src="img/Logo (2).png" alt=""><span>DAMASCENO'S <small>HAIR</small></span></a>
-        <nav aria-label="Seções da página"><a href="#servicos">Serviços</a><a href="#profissionais">Profissionais</a><a href="loja.html">Loja</a></nav>
+        <nav aria-label="Seções da página"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#produtos">Produtos</a><a href="#galeria">Galeria</a><a href="#profissionais">Equipe</a></nav>
         <a class="header-book" href="agendamento.html">Agendar</a>
     </header>
-    <main class="home-shell">
+    <main class="home-shell" id="inicio">
         <section class="hero-home" aria-labelledby="home-title">
             <div class="hero-content">
                 <p class="eyebrow">Barbearia e estilo masculino</p>
@@ -41,7 +41,7 @@
                     </a>
                 </div>
             </div>
-            <div class="hero-portrait" aria-hidden="true"><img src="img/barbeiro-atendimento.png" alt=""></div>
+            <div class="hero-portrait" aria-hidden="true"><img src="img/sandrao-foto.png" alt=""></div>
         </section>
     </main>
 
@@ -76,22 +76,14 @@
         </div>
     </section>
 
-    <section class="shop-feature" aria-labelledby="shop-title">
+    <section class="shop-feature" id="produtos" aria-labelledby="shop-title">
         <div class="shop-feature-inner">
             <div class="section-intro"><span>PARA O SEU DIA A DIA</span><h2 id="shop-title">CUIDADO <em>ALÉM DO CORTE</em></h2><p>Explore os produtos disponíveis na nossa loja.</p></div>
-            <div class="shop-showcase" aria-hidden="true"><div class="shop-symbol">DH</div><div class="shop-emblem"><img src="img/Logo (2).png" alt=""></div><div class="shop-symbol">HAIR</div></div>
+            <div class="shop-showcase" aria-hidden="true"><div class="shop-symbol"><svg viewBox="0 0 64 64"><path d="M20 15h24l-3 10H23zM25 25v24h14V25M22 49h20v6H22zM26 12h12"/></svg></div><div class="shop-emblem"><svg viewBox="0 0 64 64"><circle cx="15" cy="17" r="7"/><circle cx="15" cy="47" r="7"/><path d="M20 22 51 51M20 42 51 13M29 31l4 3"/></svg></div><div class="shop-symbol"><svg viewBox="0 0 64 64"><path d="M23 10h18v9H23zM20 19h24v34H20zM25 28h14M25 34h14M25 40h14M25 46h8"/></svg></div></div>
             <a class="shop-link" href="loja.html">Conhecer a loja</a>
         </div>
     </section>
-    <div class="section-ribbon"><span>QUEM CUIDA DO SEU ESTILO</span><strong>CONHEÇA A EQUIPE</strong><small>Escolha seu profissional e agende seu horário</small></div>
-    <section class="team-section" id="profissionais">
-        <div class="section-intro"><span>CONHEÇA A EQUIPE</span><h2>Seu estilo em<br>boas mãos.</h2><p>Escolha seu profissional na hora de agendar.</p></div>
-        <div class="team-grid">
-            <a class="team-card team-card-sandrao" href="agendamento.html"><img src="img/sandrao-foto.png" alt="Sandro, barbeiro da Damasceno's Hair"><div><small>BARBEIRO</small><h3>Sandro</h3><span>Agendar atendimento</span></div></a>
-            <a class="team-card team-card-tito" href="agendamento.html"><img src="img/tito-foto.png" alt="Tito, barbeiro da Damasceno's Hair"><div><small>BARBEIRO</small><h3>Tito</h3><span>Agendar atendimento</span></div></a>
-        </div>
-    </section>
-    <div class="section-ribbon"><span>O ESTILO EM CADA DETALHE</span><strong>NOSSOS CORTES</strong><small>Alguns trabalhos da Damasceno's Hair</small></div>
+    <div class="section-ribbon" id="galeria"><span>O ESTILO EM CADA DETALHE</span><strong>GALERIA DE CORTES</strong><small>Alguns trabalhos da Damasceno's Hair</small></div>
     <section class="cuts-section" aria-labelledby="cuts-title">
         <div class="section-intro"><span>TRABALHOS DA BARBEARIA</span><h2 id="cuts-title">ESTILO QUE <em>SE VÊ</em></h2><p>Conheça alguns dos cortes feitos na barbearia.</p></div>
         <div class="cuts-gallery">
@@ -101,6 +93,14 @@
             <div class="cut-photo cut-four" role="img" aria-label="Corte masculino com desenho no degradê"></div>
         </div>
         <a class="cuts-cta" href="agendamento.html">Agendar meu corte</a>
+    </section>
+    <div class="section-ribbon"><span>QUEM CUIDA DO SEU ESTILO</span><strong>CONHEÇA A EQUIPE</strong><small>Escolha seu profissional e agende seu horário</small></div>
+    <section class="team-section" id="profissionais">
+        <div class="section-intro"><span>DAMASCENO'S HAIR</span><h2>NOSSOS <em>BARBEIROS</em></h2><p>Escolha seu profissional na hora de agendar.</p></div>
+        <div class="team-grid">
+            <a class="team-card team-card-sandrao" href="agendamento.html"><img src="img/sandrao-foto.png" alt="Sandro, barbeiro da Damasceno's Hair"><div><small>BARBEIRO</small><h3>Sandro</h3><span>Agendar atendimento</span></div></a>
+            <a class="team-card team-card-tito" href="agendamento.html"><img src="img/tito-foto.png" alt="Tito, barbeiro da Damasceno's Hair"><div><small>BARBEIRO</small><h3>Tito</h3><span>Agendar atendimento</span></div></a>
+        </div>
     </section>
     <section class="shop-banner"><div><span>SEU PRÓXIMO HORÁRIO</span><h2>O SEU ESTILO<br>COMEÇA AQUI.</h2><p>Escolha o serviço, o profissional e o melhor horário para você.</p></div><a href="agendamento.html">Agendar horário</a></section>
     <footer class="home-footer"><strong>DAMASCENO'S HAIR</strong><a href="painel-admin.html">Área administrativa</a><span>Seu estilo, nossa arte.</span></footer>

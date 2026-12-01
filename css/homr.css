@@ -312,3 +312,81 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0;
 @media(max-width:820px) { .cuts-section { padding: 75px 20px; background-attachment: scroll; } .cuts-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:560px) { .cuts-gallery { gap: 10px; } .cut-photo { min-height: 215px; } .home-page .team-card { height: 420px; } }
 @media(prefers-reduced-motion:reduce) { .cut-photo,.cuts-cta { transition: none; } }
+
+/* Composição da referência: faixa de navegação, hero central e seções compactas */
+.home-page .home-header { max-width: 1320px; margin: auto; min-height: 60px; padding: 7px 5%; background: #080b0d; border-bottom: 1px solid rgba(66,177,215,.35); }
+.home-page .home-brand img { width: 38px; height: 38px; }
+.home-page .home-header nav { gap: clamp(15px,2.4vw,36px); }
+.home-page .home-header nav a { color: #d7e1e5; font: 700 .77rem 'Barlow Condensed',sans-serif; letter-spacing: .08em; }
+.home-page .header-book { color: #061016; background: #43bce6; border: 0; border-radius: 0; padding: 10px 24px; font: 800 .8rem 'Barlow Condensed',sans-serif; }
+.home-page .home-shell { min-height: 610px; padding: 30px 24px 0; background: linear-gradient(180deg,rgba(4,8,10,.15),rgba(4,8,10,.08) 48%,#050a0d 100%),url('../img/Fundopc.png') center 46%/cover; }
+.home-page .hero-home { min-height: 580px; max-width: 1200px; }
+.home-page .hero-content .eyebrow { display: none; }
+.home-page .hero-content .brand-logo { width: 55px; margin: 0 auto 18px; }
+.home-page .hero-content h1 { position: relative; z-index: 1; font-size: clamp(5.5rem,12vw,10.5rem); letter-spacing: -.025em; color: white; }
+.home-page .hero-content h1 span { color: white; }
+.home-page .hero-portrait { z-index: 2; bottom: 65px; width: 375px; height: 410px; }
+.home-page .hero-portrait::before { inset: 0 -60%; background: radial-gradient(ellipse,rgba(15,115,151,.24),transparent 66%); }
+.home-page .hero-portrait img { object-fit: cover; object-position: 50% 8%; mask-image: radial-gradient(ellipse 52% 65% at 50% 38%,#000 55%,transparent 100%); filter: drop-shadow(0 15px 30px #000); }
+.home-page .hero-copy { position: relative; z-index: 3; margin-top: 340px; font-size: .9rem; max-width: 510px; }
+.home-page .hero-actions { position: relative; z-index: 3; }
+.home-page .action-card { min-height: 44px; min-width: 150px; font-size: .72rem; padding: 9px 15px; }
+.home-page .showcase-section { padding: 75px max(24px,calc((100vw - 960px)/2)) 85px; background: linear-gradient(rgba(3,8,11,.94),rgba(3,8,11,.92)),url('../img/Fundopc.png') center/cover fixed; }
+.home-page .section-intro { margin-bottom: 42px; }
+.home-page .section-intro h2 { font-size: clamp(3rem,5vw,4.7rem); }
+.home-page .service-grid { gap: 16px 30px; }
+.home-page .service-tile { min-height: 225px; padding: 16px 18px; background: transparent; border-color: transparent; box-shadow: none; }
+.home-page .service-tile::before,.home-page .service-tile::after { display: none; }
+.home-page .service-tile.featured { background: linear-gradient(150deg,#158fbe,#075577); border: 1px solid #80d8f5; border-radius: 5px; transform: none; }
+.home-page .service-tile:hover,.home-page .service-tile:focus-visible { background: linear-gradient(150deg,#158fbe,#075577); border-color: #80d8f5; transform: translateY(-5px); }
+.home-page .tile-icon { width: 52px; height: 52px; flex-basis: 52px; }
+.home-page .tile-icon svg { width: 28px; height: 28px; }
+.home-page .service-tile h3 { color: #52c7ee; margin: 14px 0 6px; font-size: 1.45rem; }
+.home-page .service-tile.featured h3,.home-page .service-tile:hover h3 { color: white; }
+.home-page .service-tile p { min-height: 38px; font-size: .77rem; }
+.home-page .service-bottom { border: 0; justify-content: center; padding-top: 10px; margin-top: 0; }
+.home-page .service-bottom > span,.home-page .service-action,.home-page .service-badge { display: none; }
+.home-page .service-bottom strong { font-size: 1rem; }
+.home-page .shop-feature { padding: 20px max(24px,calc((100vw - 960px)/2)) 90px; background: linear-gradient(rgba(3,8,11,.92),rgba(3,8,11,.9)),url('../img/Fundopc.png') center/cover fixed; }
+.home-page .shop-feature-inner { max-width: 760px; padding: 48px 35px; border-radius: 12px; background: linear-gradient(135deg,#19252b,#071219); }
+.home-page .shop-symbol,.home-page .shop-emblem { transform: skewY(-7deg); }
+.home-page .shop-symbol svg,.home-page .shop-emblem svg { width: 70px; height: 70px; fill: none; stroke: #d8e9ee; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: skewY(7deg); }
+.home-page .shop-emblem svg { width: 95px; height: 95px; stroke: #fff; }
+.home-page .shop-link { font-size: .8rem; }
+.home-page .section-ribbon { padding: 18px; background: #37b4df; }
+.home-page .section-ribbon strong { font-size: clamp(2.5rem,4vw,4rem); }
+.home-page .cuts-section { padding: 80px max(24px,calc((100vw - 960px)/2)); }
+.home-page .cuts-gallery { grid-template-columns: repeat(4,minmax(0,1fr)); align-items: center; gap: 16px; }
+.home-page .cut-photo { min-height: 280px; border: 3px solid #49bce4; border-radius: 10px; transform: rotate(-2deg); }
+.home-page .cut-photo:nth-child(even) { transform: rotate(2deg); }
+.home-page .cut-photo:hover { transform: rotate(0) translateY(-6px); }
+.home-page .team-section { padding: 80px max(24px,calc((100vw - 760px)/2)); }
+.home-page .team-card { height: 390px; }
+@media(max-width:820px) {
+ .home-page .home-header { padding-inline: 18px; }
+ .home-page .home-shell { min-height: 570px; padding-top: 28px; background: linear-gradient(180deg,rgba(3,9,12,.25),rgba(3,9,12,.15) 50%,#050a0d),url('../img/Fundomobile.png') center/cover; }
+ .home-page .hero-home { min-height: 540px; }
+ .home-page .hero-content h1 { font-size: clamp(4.2rem,14vw,7rem); line-height: .85; }
+ .home-page .hero-portrait { width: 300px; height: 350px; bottom: 70px; }
+ .home-page .hero-copy { margin-top: 305px; }
+ .home-page .showcase-section,.home-page .shop-feature,.home-page .cuts-section,.home-page .team-section { background-attachment: scroll; }
+ .home-page .service-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+ .home-page .service-tile { min-height: 210px; padding: 15px 10px; }
+ .home-page .service-tile p { min-height: 48px; }
+ .home-page .cuts-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+ .home-page .cut-photo { min-height: 235px; }
+}
+@media(max-width:560px) {
+ .home-page .home-header nav { display: none; }
+ .home-page .home-shell { min-height: 590px; padding-inline: 12px; }
+ .home-page .hero-content h1 { font-size: clamp(3.9rem,15vw,5.5rem); }
+ .home-page .hero-portrait { width: 260px; height: 320px; bottom: 85px; }
+ .home-page .hero-copy { margin-top: 275px; font-size: .8rem; }
+ .home-page .showcase-section,.home-page .shop-feature,.home-page .cuts-section,.home-page .team-section { padding: 65px 16px; }
+ .home-page .service-tile h3 { font-size: 1.3rem; }
+ .home-page .service-tile p { font-size: .72rem; }
+ .home-page .shop-feature-inner { padding: 40px 12px; }
+ .home-page .shop-symbol svg { width: 42px; height: 42px; }
+ .home-page .shop-emblem svg { width: 70px; height: 70px; }
+ .home-page .team-card { height: 360px; }
+}

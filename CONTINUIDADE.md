@@ -2,6 +2,13 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Composição alinhada à referência
+
+- **Antes:** a página tinha cartões e sequência visual distantes da imagem solicitada.
+- **Alterado:** navegação, hero central com retrato de Sandro, serviços em grade, painel de produtos com ilustrações, faixa azul e galeria foram reorganizados seguindo a referência. A equipe aparece após a galeria; textos e serviços existentes foram preservados.
+- **Verificação:** abertura e serviços conferidos na prévia local. Alterações em `index.html` e `css/homr.css`.
+- **Limitações:** a referência contém depoimentos e artigos que não foram fornecidos; não foram inventados. Confirmar preços dos serviços com a barbearia.
+
 ## 01/12/2026 — Fotos dos barbeiros e galeria
 
 - **Antes:** a equipe usava imagens antigas e não havia galeria de cortes na página inicial.
