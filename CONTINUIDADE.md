@@ -2,6 +2,13 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Hero e iluminação
+
+- **Antes:** hero limitado a 520px no computador, fundos muito escuros e instrumentos laterais em desenho simples.
+- **Alterado:** hero ocupa a primeira tela em desktop; sobreposições foram clareadas; imagens realistas de tesoura e pincel com transparência substituem os desenhos laterais. Arquivos: `css/homr.css`, `css/barbearia-theme.css`, `img/tesoura-realista.png`, `img/pincel-realista.png`.
+- **Verificação:** hero e seção de serviços inspecionados na prévia local de desktop. A visualização interativa já existente no diretório foi preservada.
+- **Imagens:** geradas com a ferramenta integrada de imagens, a partir de instruções para tesoura metálica de barbearia e pincel clássico isolados em fundo transparente, sem marcas ou texto.
+
 ## 01/12/2026 — Identidade de barbearia nas telas
 
 - **Antes:** as telas internas usavam fundos e painéis diferentes; não havia textura de tijolos e instrumentos consistentes.

@@ -1,11 +1,11 @@
 /* Identidade compartilhada: parede de tijolos e instrumentos de barbearia. */
 :root { --brick-blue: #59c6eb; --brick-line: rgba(102,190,220,.25); }
 body:not(.home-page) {
-    background: linear-gradient(rgba(3,10,14,.78),rgba(3,10,14,.9)),url('../img/tijolos.svg') center top / 240px 96px repeat !important;
+    background: linear-gradient(rgba(8,24,31,.48),rgba(5,16,22,.68)),url('../img/tijolos.svg') center top / 240px 96px repeat !important;
     background-attachment: fixed !important;
 }
 body:not(.home-page)::before {
-    background: radial-gradient(ellipse at 50% 0,rgba(24,125,160,.2),transparent 50%),linear-gradient(180deg,transparent,rgba(2,8,11,.45)) !important;
+    background: radial-gradient(ellipse at 50% 0,rgba(48,143,173,.22),transparent 55%),linear-gradient(180deg,transparent,rgba(2,8,11,.18)) !important;
 }
 body:not(.home-page)::after {
     content: '';
@@ -13,24 +13,24 @@ body:not(.home-page)::after {
     z-index: 0;
     inset: 100px 0 70px;
     pointer-events: none;
-    background: url('../img/tesoura-decor.svg') no-repeat left -40px center / 150px auto,
-                url('../img/pincel-decor.svg') no-repeat right -42px top 30% / 140px auto;
-    opacity: .22;
+    background: url('../img/tesoura-realista.png') no-repeat left -55px center / 230px auto,
+                url('../img/pincel-realista.png') no-repeat right -32px top 26% / 145px auto;
+    opacity: .58;
 }
 body:not(.home-page) > .container { position: relative; z-index: 1; }
 .home-page .showcase-section,
 .home-page .shop-feature,
 .home-page .cuts-section,
 .home-page .team-section {
-    background: linear-gradient(rgba(3,10,14,.76),rgba(3,10,14,.89)),url('../img/tijolos.svg') center / 240px 96px repeat !important;
+    background: linear-gradient(rgba(8,24,31,.48),rgba(5,16,22,.66)),url('../img/tijolos.svg') center / 240px 96px repeat !important;
 }
 .home-page .showcase-section::before,
 .home-page .showcase-section::after {
     width: 145px; height: 200px; border: 0; border-radius: 0; box-shadow: none; opacity: .32;
     background-repeat: no-repeat; background-position: center; background-size: contain;
 }
-.home-page .showcase-section::before { top: 28%; left: max(5px,calc((100vw - 1250px)/2)); background-image: url('../img/tesoura-decor.svg'); transform: rotate(-20deg); }
-.home-page .showcase-section::after { bottom: 14%; right: max(5px,calc((100vw - 1250px)/2)); background-image: url('../img/pincel-decor.svg'); transform: rotate(16deg); }
+.home-page .showcase-section::before { top: 30%; left: max(5px,calc((100vw - 1300px)/2)); background-image: url('../img/tesoura-realista.png'); transform: rotate(-48deg); opacity: .72; }
+.home-page .showcase-section::after { bottom: 12%; right: max(5px,calc((100vw - 1300px)/2)); background-image: url('../img/pincel-realista.png'); transform: rotate(16deg); opacity: .75; }
 body:not(.home-page) .header-nav { border-bottom: 1px solid var(--brick-line) !important; }
 body:not(.home-page) .card-wrapper,
 body:not(.home-page) .perfil-card,
@@ -61,6 +61,6 @@ body:not(.home-page) :focus-visible { outline: 2px solid #80d9f5; outline-offset
 body.popup-aberto .bottom-nav { visibility: hidden; }
 @media(max-width: 700px) {
  body:not(.home-page) { background-attachment: scroll !important; }
- body:not(.home-page)::after { background-size: 95px auto,90px auto; opacity: .13; }
- .home-page .showcase-section::before,.home-page .showcase-section::after { width: 75px; height: 110px; opacity: .17; }
+ body:not(.home-page)::after { background-size: 130px auto,80px auto; opacity: .3; }
+ .home-page .showcase-section::before,.home-page .showcase-section::after { width: 75px; height: 110px; opacity: .3; }
 }
