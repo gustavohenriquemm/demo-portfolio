@@ -1,0 +1,24 @@
+# Continuidade do projeto
+
+Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
+
+## 01/12/2026 — Home inspirada na referência
+
+- **Antes:** a página tinha hero lateral e cartões genéricos, distante da referência fornecida pelo usuário.
+- **Alterado:** composição central com tipografia condensada, foto sobreposta, grade de serviços, painel da loja, faixa azul e seção de profissionais. As cores da marca foram preservadas. Arquivos: `index.html`, `css/homr.css` e `img/barbeiro-atendimento.png` (imagem reaproveitada do projeto anterior).
+- **Verificação:** prévia local no navegador; conferir visual em telas pequenas e validar preços com a barbearia.
+- **Limitação:** as imagens utilizadas são as já disponíveis no projeto; a referência não é uma foto real da equipe.
+
+## 30/11/2026 — Página inicial
+
+- **Antes:** a página inicial apresentava o hero, atalhos e navegação inferior, sem seções de serviços ou profissionais.
+- **Alterado:** foram adicionados cabeçalho com navegação, grade de serviços com preços, cartões dos profissionais, chamada para a loja e rodapé. A composição usa azul e escuro da marca e adapta as seções para telas menores. Arquivos: `index.html` e `css/homr.css`.
+- **Verificação:** a página foi aberta na prévia e os links e o conteúdo das seções foram conferidos. A versão publicada foi identificada na Vercel. Commit: `cc050de`.
+- **Pendente:** revisar a experiência em diferentes tamanhos de tela e validar os preços e textos com a barbearia.
+
+## 30/11/2026 — Agendamento
+
+- **Antes:** havia emojis nas escolhas e funções duplicadas para disponibilidade; mudar a data ou o profissional podia manter um horário anterior.
+- **Alterado:** foram adicionados ícones e estados visuais de seleção, animações, fechamento dos pop-ups por Esc e clique externo, e limpeza do horário ao trocar data ou profissional. A lógica duplicada de horários foi removida. O hero também foi clareado.
+- **Verificação:** seleção de profissional, serviço, data e horário foi testada na prévia; a troca de profissional limpou o horário. Commit: `df97c78`.
+- **Limitação:** este repositório é demonstrativo e armazena dados no navegador (LocalStorage); não é uma agenda compartilhada em tempo real.

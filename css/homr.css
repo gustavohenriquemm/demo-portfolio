@@ -153,3 +153,71 @@ h1 { font-size: clamp(2.65rem, 8vw, 6rem); line-height: 0.92; letter-spacing: 0;
  .team-card { height: 360px; }
  .shop-banner, .home-footer { flex-direction: column; align-items: flex-start; }
 }
+
+/* Composição inspirada na referência da barbearia */
+.home-page { background: #071015 url('../img/Fundopc.png') center top / cover fixed; }
+.home-page .home-header { background: #071015; border-bottom: 1px solid #327e9b; padding-block: 8px; }
+.home-page .home-shell { min-height: 760px; padding: 40px 24px 75px; overflow: hidden; background: linear-gradient(180deg,rgba(3,9,12,.28),rgba(3,9,12,.14) 48%,#071015 100%),url('../img/Fundopc.png') center 46% / cover; }
+.home-page .hero-home { position: relative; width: min(1120px,100%); min-height: 630px; display: flex; justify-content: center; align-items: flex-start; text-align: center; }
+.home-page .hero-content { position: relative; z-index: 2; width: 100%; max-width: 100%; }
+.home-page .hero-content .brand-logo { width: 72px; margin: 0 auto 12px; }
+.home-page .hero-content .eyebrow { margin: 0 0 8px; letter-spacing: .22em; }
+.home-page .hero-content h1 { max-width: none; margin: 0; font-family: 'Barlow Condensed',sans-serif; font-weight: 900; font-size: clamp(5rem,12vw,11rem); line-height: .8; letter-spacing: -.035em; text-shadow: 0 8px 30px #000; }
+.home-page .hero-content h1 span { color: #83d7f3; }
+.home-page .hero-copy { max-width: 540px; margin: 320px auto 20px; color: white; text-shadow: 0 2px 12px #000; }
+.home-page .hero-actions { justify-content: center; gap: 10px; }
+.home-page .action-card { min-width: 180px; min-height: 54px; padding: 12px 18px; font-size: .85rem; }
+.home-page .action-card svg { width: 23px; height: 23px; }
+.home-page .home-admin-link { display: none; }
+.hero-portrait { position: absolute; z-index: 1; bottom: 100px; left: 50%; width: 390px; height: 435px; transform: translateX(-50%); pointer-events: none; }
+.hero-portrait::before { content: ''; position: absolute; inset: 5% -35%; background: radial-gradient(ellipse,rgba(36,155,199,.28),transparent 65%); }
+.hero-portrait img { position: relative; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 12px 30px #000); }
+.home-page .showcase-section, .home-page .team-section, .shop-feature { position: relative; z-index: 1; padding: 100px max(24px,calc((100vw - 1050px)/2)); background: linear-gradient(rgba(3,11,15,.89),rgba(3,11,15,.94)),url('../img/Fundopc.png') center / cover fixed; }
+.home-page .section-intro { margin-bottom: 55px; }
+.home-page .section-intro span { color: #bed2da; font-size: .8rem; letter-spacing: .12em; }
+.home-page .section-intro h2, .shop-banner h2 { font: 800 clamp(3.2rem,6vw,5.5rem)/.9 'Barlow Condensed',sans-serif; letter-spacing: 0; }
+.home-page .section-intro h2 em { color: #39b6e3; font-style: normal; }
+.home-page .service-grid { gap: 30px 20px; }
+.home-page .service-tile { min-height: 220px; padding: 24px 22px; text-align: center; background: transparent; border: 1px solid transparent; }
+.home-page .service-tile:hover, .home-page .service-tile:focus-visible, .home-page .service-tile.featured { background: linear-gradient(145deg,#168bb7,#07516f); border-color: #66caeb; transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,.4); }
+.home-page .tile-icon { margin: 0 auto; border-color: #278fb5; color: #66c9eb; }
+.home-page .service-tile h3 { margin: 18px 0 8px; font: 700 1.7rem/1 'Barlow Condensed',sans-serif; text-transform: uppercase; color: #59c5ea; }
+.home-page .service-tile.featured h3, .home-page .service-tile:hover h3 { color: white; }
+.home-page .service-tile p { max-width: 220px; margin: auto; }
+.home-page .service-tile strong { margin-top: 15px; }
+.shop-feature { padding-top: 35px; }
+.shop-feature-inner { max-width: 950px; margin: auto; padding: 58px 32px; text-align: center; background: linear-gradient(135deg,#102c3a,#08151d); border: 1px solid #2d5a6c; box-shadow: 0 25px 60px #0009; }
+.shop-feature-inner .section-intro { margin-bottom: 24px; }
+.shop-showcase { display: flex; justify-content: center; align-items: center; gap: clamp(15px,5vw,75px); }
+.shop-symbol, .shop-emblem { width: 150px; height: 175px; display: grid; place-items: center; border: 1px solid #28738e; transform: skewY(-5deg); color: #7acde9; font: 800 2.3rem 'Barlow Condensed',sans-serif; }
+.shop-emblem { width: 185px; height: 205px; background: #117da6; box-shadow: 0 15px 30px #0008; }
+.shop-emblem img { max-width: 80%; max-height: 85%; transform: skewY(5deg); }
+.shop-link { display: inline-block; margin-top: 35px; padding: 14px 24px; color: white; background: #107ba4; border: 1px solid #59c9ef; text-decoration: none; font-weight: 700; }
+.section-ribbon { position: relative; z-index: 2; display: grid; justify-items: center; padding: 25px; color: #071015; text-align: center; background: #37b4df; }
+.section-ribbon span, .section-ribbon small { font-size: .75rem; font-weight: 700; }
+.section-ribbon strong { font: 900 clamp(2.7rem,5vw,4.5rem)/1 'Barlow Condensed',sans-serif; }
+.home-page .team-section { background-color: #08131a; }
+.home-page .team-card { border: 3px solid #2aa8d4; border-radius: 10px; }
+.home-page .team-card h3 { font: 800 2.8rem 'Barlow Condensed',sans-serif; text-transform: uppercase; }
+@media(max-width:820px) {
+ .home-page .home-shell { min-height: 680px; background: linear-gradient(180deg,rgba(3,9,12,.3),rgba(3,9,12,.25) 50%,#071015),url('../img/Fundomobile.png') center / cover; }
+ .home-page .hero-home { min-height: 590px; }
+ .home-page .hero-content h1 { font-size: clamp(4rem,15vw,7rem); }
+ .home-page .hero-copy { margin-top: 300px; }
+ .hero-portrait { width: 300px; height: 360px; bottom: 105px; }
+ .home-page .showcase-section,.home-page .team-section,.shop-feature { padding: 75px 20px; background-attachment: scroll; }
+}
+@media(max-width:560px) {
+ .home-page .home-shell { padding: 35px 15px 55px; }
+ .home-page .hero-content h1 { font-size: clamp(3.6rem,15vw,5.3rem); }
+ .home-page .hero-copy { margin-top: 280px; font-size: .95rem; }
+ .home-page .hero-actions { display: flex; flex-direction: row; }
+ .home-page .action-card { width: auto; min-width: 145px; }
+ .hero-portrait { width: 260px; height: 310px; bottom: 130px; }
+ .home-page .service-grid { gap: 12px 5px; }
+ .home-page .service-tile { min-height: 205px; padding: 20px 10px; }
+ .home-page .service-tile h3 { font-size: 1.45rem; }
+ .shop-feature-inner { padding: 40px 12px; }
+ .shop-symbol { width: 65px; height: 105px; font-size: 1.5rem; }
+ .shop-emblem { width: 130px; height: 155px; }
+}
