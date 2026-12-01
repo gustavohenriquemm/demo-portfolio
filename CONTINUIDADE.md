@@ -2,6 +2,12 @@
 
 Atualize este documento ao terminar alterações no código. Registre como estava, o que mudou, como foi verificado e quaisquer pendências, para que outra pessoa ou IA possa continuar.
 
+## 01/12/2026 — Remoção do retrato no hero
+
+- **Antes:** o retrato de Sandro aparecia sobreposto ao título na abertura.
+- **Alterado:** removido o retrato do hero e ajustados os espaçamentos para desktop e celular. As fotos na equipe e no agendamento permanecem.
+- **Verificação:** HTML e estilos conferidos na prévia local.
+
 ## 01/12/2026 — Composição alinhada à referência
 
 - **Antes:** a página tinha cartões e sequência visual distantes da imagem solicitada.
